@@ -884,6 +884,10 @@ void stopRobot() {
 
 void handleStatus() {
 
+  // Take a fresh reading when the webpage requests status
+  int s[3];
+  readSensors(s);
+
   String json = "{";
 
   json += "\"mode\":\"" + modeName() + "\",";
@@ -1111,15 +1115,19 @@ void loop() {
 
   serviceWeb();
 
+  // Always update sensor readings, regardless of mode
+  int telemetrySensors[3];
+  readSensors(telemetrySensors);
+
   if (robotMode == STOPPED) {
     driveMotors(0, 0);
-    delay(2);
+    delay(5);
     return;
   }
 
   if (robotMode == MANUAL) {
     driveMotors(manualLeft, manualRight);
-    delay(2);
+    delay(5);
     return;
   }
 
